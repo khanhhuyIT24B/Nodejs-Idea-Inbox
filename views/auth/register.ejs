@@ -1,0 +1,184 @@
+<%- include('../partials/header') %>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .register-page {
+        min-height: 100vh;
+        background:
+            linear-gradient(rgba(15, 23, 42, 0.65),
+            rgba(15, 23, 42, 0.65)),
+            url('/images/anh.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 450px;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,.25);
+        color: white;
+    }
+
+    .logo-box {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        border-radius: 25px;
+        background: linear-gradient(135deg,#10b981,#06b6d4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 35px;
+    }
+
+    .register-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        color: rgba(255,255,255,.75);
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 16px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        background: rgba(255,255,255,.95);
+        margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+
+    .register-btn {
+        width: 100%;
+        border: none;
+        border-radius: 18px;
+        padding: 16px;
+        background: linear-gradient(135deg,#10b981,#06b6d4);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-2px);
+        opacity: .95;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .login-link a {
+        color: #67e8f9;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .error-box {
+        background: rgba(239,68,68,.2);
+        border: 1px solid rgba(239,68,68,.4);
+        color: #fecaca;
+        padding: 12px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+</style>
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="logo-box">
+            💡
+        </div>
+
+        <h2 class="register-title">
+            Tạo Tài Khoản
+        </h2>
+
+        <p class="register-subtitle">
+            Gia nhập cộng đồng chia sẻ ý tưởng!
+        </p>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="error-box">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/user/register" method="POST">
+
+            <label class="form-label">
+                Tên đăng nhập
+            </label>
+
+            <input
+                type="text"
+                name="username"
+                required
+                class="form-control"
+                placeholder="Ví dụ: admin_01"
+            >
+
+            <label class="form-label">
+                Mật khẩu
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                required
+                class="form-control"
+                placeholder="••••••••"
+            >
+
+            <button type="submit" class="register-btn">
+                🚀 Đăng ký ngay
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Đã có tài khoản?
+            <a href="/user/login">
+                Đăng nhập
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

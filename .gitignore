@@ -1,0 +1,5 @@
+# Các thư viện nặng
+node_modules/
+
+# File cấu hình bảo mật (CỰC KỲ QUAN TRỌNG phải chặn file này)
+.env
