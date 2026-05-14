@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 # Các thư viện nặng
 node_modules/
 
 # File cấu hình bảo mật (CỰC KỲ QUAN TRỌNG phải chặn file này)
+=======
+# Các thư viện nặng
+node_modules/
+
+# File cấu hình bảo mật (CỰC KỲ QUAN TRỌNG phải chặn file này)
+>>>>>>> 8539bcbaccc0d3d09b46a71759aefeb5e969aad1
 .env

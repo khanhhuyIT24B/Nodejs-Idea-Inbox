@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= typeof title !== 'undefined' ? title : 'Idea Inbox' %>
+    </title>
+
+    <!-- Tailwind -->
+    <link rel="stylesheet" href="/stylesheets/output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 font-sans leading-normal tracking-normal">
+
+    <!-- Chỉ hiện navbar khi KHÔNG phải login/register -->
+    <% if (typeof hideHeader === 'undefined' || !hideHeader) { %>
+
+    <nav class="bg-indigo-600 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="/" class="text-white text-2xl font-bold flex items-center">
+                💡 Idea Inbox
+            </a>
+
+            <!-- Menu -->
+            <div class="space-x-6 flex items-center">
+
+                <a href="/"
+                    class="text-white hover:text-indigo-200 transition">
+                    Trang chủ
+                </a>
+
+                <a href="/ideas/list"
+                    class="text-white hover:text-indigo-200 transition">
+                    Danh sách
+                </a>
+
+                <a href="/ideas/add"
+                    class="bg-white text-indigo-600 px-4 py-2 rounded-md font-semibold hover:bg-indigo-50 transition">
+                    + Thêm ý tưởng
+                </a>
+
+                <a href="/user/logout"
+                    class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition">
+                    Đăng xuất
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <% } %>
+
+    <div class="<%= (typeof hideHeader !== 'undefined' && hideHeader) ? '' : 'min-h-screen' %>">
