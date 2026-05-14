@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<main class="min-h-screen bg-[#F8FAFC] py-12 px-4">
+    <div class="container mx-auto max-w-2xl">
+        <div class="bg-white/80 backdrop-blur-md p-10 rounded-[2rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-white">
+            
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Thêm Ý Tưởng Mới</h2>
+                <p class="text-slate-500 mt-2">Ghi lại những hạt mầm sáng tạo của bạn hôm nay.</p>
+            </div>
+            
+            <form action="/ideas/add" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2 ml-1">Tiêu đề ý tưởng</label>
+                    <input type="text" name="title" required
+                        placeholder="Ví dụ: Ứng dụng nhắc nhở uống nước..."
+                        class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-slate-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2 ml-1">Phân loại danh mục</label>
+                    <div class="relative">
+                        <select name="category" 
+                            class="appearance-none block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all cursor-pointer">
+                            <option value="Tech"> Công nghệ</option>
+                            <option value="Business"> Kinh doanh</option>
+                            <option value="Life"> Đời sống</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2 ml-1">Mô tả chi tiết</label>
+                    <textarea name="description" rows="5" required
+                        placeholder="Hãy mô tả rõ hơn về ý tưởng này..."
+                        class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-slate-400 resize-none"></textarea>
+                    <p class="mt-2 text-xs text-slate-400 italic">Mẹo: Mô tả trên 50 ký tự để có độ khả thi cao hơn.</p>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" 
+                        class="w-full flex justify-center items-center py-4 px-6 bg-slate-800 text-white rounded-2xl font-bold shadow-lg shadow-slate-200 hover:bg-slate-900 hover:-translate-y-0.5 transition-all active:scale-[0.98]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Lưu ý tưởng ngay
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-8 text-center border-t border-slate-50 pt-6">
+                <a href="/ideas/list" class="inline-flex items-center text-sm font-medium text-slate-400 hover:text-emerald-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

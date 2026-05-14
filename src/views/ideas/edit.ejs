@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<div class="container mx-auto mt-10 max-w-2xl">
+    <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">Chỉnh sửa ý tưởng</h2>
+
+        <form action="/ideas/edit/<%= idea._id %>" method="POST" class="space-y-4">
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tiêu đề</label>
+                <input type="text" name="title" value="<%= idea.title %>" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Mô tả</label>
+                <textarea name="description" rows="4" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"><%= idea.description %></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Danh mục</label>
+                <select name="category" class="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    <option value="Tech" <%= idea.category === 'Tech' ? 'selected' : '' %>>Công nghệ</option>
+                    <option value="Business" <%= idea.category === 'Business' ? 'selected' : '' %>>Kinh doanh</option>
+                    <option value="Life" <%= idea.category === 'Life' ? 'selected' : '' %>>Đời sống</option>
+                </select>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" 
+                    class="w-full py-2 px-4 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500">
+                    Lưu thay đổi
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center">
+            <a href="/ideas/list" class="text-sm text-indigo-600 hover:text-indigo-500">← Quay lại danh sách</a>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
